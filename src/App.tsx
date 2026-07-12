@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaPhone, FaMapMarkerAlt, FaExternalLinkAlt, FaShieldAlt, FaMobile, FaChevronRight, FaCode, FaServer, FaLock, FaTools } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaPhone, FaMapMarkerAlt, FaExternalLinkAlt, FaShieldAlt, FaMobile, FaChevronRight, FaCode, FaServer, FaLock, FaTools, FaMusic, FaShoppingCart, FaLayerGroup, FaNetworkWired, FaUserGraduate } from 'react-icons/fa';
 
 // Project Data
 const projects = [
@@ -18,7 +18,7 @@ const projects = [
       "Power BI dashboards"
     ],
     impact: "Scalable automated system providing proactive security visibility.",
-    github: "https://github.com/Adhi290328/CyberSecWatch",
+    github: "https://github.com/Adhi290328/Real-Time-Cybersecurity-Monitoring-Dashboard-In-Power-BI",
     demo: "#"
   },
   {
@@ -36,7 +36,107 @@ const projects = [
       "Farmer community"
     ],
     impact: "Improved yield efficiency through digital insights.",
-    github: "https://github.com/Adhi290328/krishi-saathi",
+    github: "https://github.com/Adhi290328/krishi_saathi",
+    demo: "#"
+  },
+  {
+    id: 3,
+    name: "TuneSpot",
+    tagline: "Music Streaming Platform – Spotify-Inspired Android App",
+    icon: <FaMusic />,
+    duration: "2025",
+    techStack: ["Kotlin", "Jetpack Compose", "MVVM", "Supabase", "PostgreSQL", "Redis", "ExoPlayer"],
+    overview: "A modern Android music streaming application inspired by Spotify, built with Kotlin and Jetpack Compose. Implements background playback, offline downloads, playlist management, search, favorites, and authentication backed by a scalable Supabase cloud platform.",
+    features: [
+      "Background audio playback with MediaSession integration",
+      "Offline music downloads using WorkManager",
+      "Smart caching with predictive prefetching",
+      "Playlist creation and favorites management",
+      "Dynamic theming and responsive Material Design 3 UI",
+      "Secure authentication and cloud storage with Supabase"
+    ],
+    impact: "Optimized streaming performance through intelligent caching, predictive prefetching, and audio compression while delivering a responsive user experience.",
+    github: "https://github.com/Adhi290328/TuneSpot",
+    demo: "#"
+  },
+  {
+    id: 4,
+    name: "QuickCommerce Backend",
+    tagline: "Production-Ready E-Commerce API with Clean Architecture",
+    icon: <FaServer />,
+    duration: "2025",
+    techStack: ["ASP.NET Core", "C#", "Clean Architecture", "SQL Server", "Entity Framework Core", "JWT", "Docker"],
+    overview: "A production-ready e-commerce backend following Clean Architecture and Repository Pattern. Features secure REST APIs with JWT authentication, role-based authorization, inventory management, order processing, payment integration, and an admin dashboard.",
+    features: [
+      "JWT authentication and role-based authorization",
+      "Product, category, inventory, cart, and wishlist management",
+      "Order processing with coupon support",
+      "Payment gateway integration",
+      "Admin dashboard and analytics",
+      "Swagger documentation and Docker deployment"
+    ],
+    impact: "Delivered a scalable, maintainable backend architecture that handles end-to-end e-commerce workflows with enterprise-grade security and documentation.",
+    github: "https://github.com/Adhi290328/QuickCommerce",
+    demo: "#"
+  },
+  {
+    id: 5,
+    name: "QuickCommerce Mobile",
+    tagline: "Cross-Platform Grocery Shopping App with Flutter",
+    icon: <FaShoppingCart />,
+    duration: "2025",
+    techStack: ["Flutter", "Dart", "Riverpod", "REST API", "Razorpay"],
+    overview: "A cross-platform grocery shopping application built with Flutter, providing a seamless experience from product browsing to secure checkout. Integrates the ASP.NET Core backend for real-time product data, payments, and order tracking.",
+    features: [
+      "Product catalog with search and categories",
+      "Cart and wishlist management",
+      "Flexible quantity selection (250g, 500g, 1kg, etc.)",
+      "Secure checkout with Razorpay integration",
+      "Address management and order tracking",
+      "Responsive and intuitive Flutter UI"
+    ],
+    impact: "Delivered a clean, responsive mobile shopping experience fully integrated with the QuickCommerce backend for seamless real-time data and payments.",
+    github: "https://github.com/Adhi290328/QuickCommerce",
+    demo: "#"
+  },
+  {
+    id: 6,
+    name: "Microservices Order Management",
+    tagline: "Distributed Microservices Architecture with API Gateway",
+    icon: <FaNetworkWired />,
+    duration: "2025",
+    techStack: ["ASP.NET Core", "Ocelot API Gateway", "Polly", "SQL Server", "Docker"],
+    overview: "A distributed microservices system separating Product and Order services behind an API Gateway. Improves reliability using Polly for retry policies, circuit breakers, and timeout handling while enabling independent service deployment.",
+    features: [
+      "Independent Product and Order microservices",
+      "API Gateway using Ocelot",
+      "Circuit breaker, retry, and timeout policies with Polly",
+      "Service-to-service communication using HttpClientFactory",
+      "Independent databases per service",
+      "Docker-ready architecture"
+    ],
+    impact: "Achieved resilient, independently scalable services with robust fault tolerance, enabling zero-downtime deployments and improved system reliability.",
+    github: "https://github.com/Adhi290328/MicroservicesOMS",
+    demo: "#"
+  },
+  {
+    id: 7,
+    name: "SkillSwap Backend",
+    tagline: "Peer-to-Peer Skill Marketplace REST API",
+    icon: <FaUserGraduate />,
+    duration: "2025",
+    techStack: ["ASP.NET Core", "C#", "SQL Server", "Entity Framework Core", "JWT", "BCrypt"],
+    overview: "A secure REST API for a peer-to-peer skill marketplace connecting mentors and learners. Implements authentication, role-based authorization, skill management, booking workflows, and secure password hashing following the Repository Pattern.",
+    features: [
+      "Mentor and learner authentication",
+      "JWT-based role authorization",
+      "Skill listing and management",
+      "Booking and scheduling system",
+      "Secure password hashing with BCrypt",
+      "Repository Pattern with Entity Framework Core"
+    ],
+    impact: "Built a maintainable and secure marketplace API that enables seamless skill exchange between peers with enterprise-grade authentication and data safety.",
+    github: "https://github.com/Adhi290328/SkillSwap",
     demo: "#"
   }
 ];
@@ -75,15 +175,14 @@ function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white shadow-md' : 'bg-white/95'
-    }`}>
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md' : 'bg-white/95'
+      }`}>
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           <div className="text-2xl font-bold text-blue-600">
             {personalInfo.name.split(' ')[0]}
           </div>
-          
+
           <div className="flex gap-8">
             {navItems.map((item) => (
               <button
@@ -92,11 +191,10 @@ function Navbar() {
                   setActive(item.id);
                   document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`font-medium transition-colors relative ${
-                  active === item.id 
-                    ? 'text-blue-600' 
-                    : 'text-gray-700 hover:text-blue-600'
-                }`}
+                className={`font-medium transition-colors relative ${active === item.id
+                  ? 'text-blue-600'
+                  : 'text-gray-700 hover:text-blue-600'
+                  }`}
               >
                 {item.label}
                 {active === item.id && (
@@ -135,13 +233,13 @@ function Hero() {
           <div className="inline-block px-4 py-2 bg-blue-100 text-blue-600 rounded-full text-sm font-medium mb-4">
             Welcome to my portfolio
           </div>
-          
+
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
             {personalInfo.name}
           </h1>
-          
+
           <div className="h-16 mb-4 overflow-hidden">
-            <div 
+            <div
               className="transition-transform duration-500 ease-in-out"
               style={{ transform: `translateY(-${currentRole * 4}rem)` }}
             >
@@ -164,7 +262,7 @@ function Hero() {
             >
               View Projects <FaChevronRight size={14} />
             </button>
-            
+
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 transition-colors"
@@ -292,7 +390,7 @@ function Projects() {
           <p className="text-gray-600 max-w-2xl mx-auto mb-8">
             Innovative solutions combining technical excellence with practical business impact
           </p>
-          
+
           {/* Project Counter Animation */}
           <div className="flex justify-center gap-8 mb-8">
             <div className="text-center">
@@ -334,7 +432,7 @@ function CountUp({ end }: { end: number }) {
           let start = 0;
           const duration = 2000;
           const increment = end / (duration / 16);
-          
+
           const timer = setInterval(() => {
             start += increment;
             if (start >= end) {
@@ -362,10 +460,12 @@ function CountUp({ end }: { end: number }) {
 // Skills Section
 function Skills() {
   const skillCategories = [
-    { name: 'Programming Languages', items: ['Python', 'JavaScript', 'TypeScript', 'Dart', 'Java'], icon: <FaCode /> },
-    { name: 'Frameworks & Libraries', items: ['React', 'Flutter', 'Flask', 'Node.js'], icon: <FaServer /> },
-    { name: 'Cybersecurity', items: ['VirusTotal API', 'Shodan', 'AbuseIPDB'], icon: <FaLock /> },
-    { name: 'Tools & Platforms', items: ['Git', 'VS Code', 'Power BI'], icon: <FaTools /> }
+    { name: 'Programming Languages', items: ['Python', 'JavaScript', 'TypeScript', 'Dart', 'Kotlin', 'C#', 'Java'], icon: <FaCode /> },
+    { name: 'Frameworks & Libraries', items: ['ASP.NET Core', 'React', 'Flutter', 'Jetpack Compose', 'Flask', 'Node.js', 'ExoPlayer'], icon: <FaServer /> },
+    { name: 'Databases & Cloud', items: ['SQL Server', 'PostgreSQL', 'Supabase', 'Redis', 'Firebase', 'SQLite', 'MongoDB'], icon: <FaLayerGroup /> },
+    { name: 'Architecture & Patterns', items: ['Clean Architecture', 'MVVM', 'Repository Pattern', 'Microservices', 'REST API'], icon: <FaNetworkWired /> },
+    { name: 'Cybersecurity', items: ['JWT', 'BCrypt', 'VirusTotal API', 'Shodan', 'AbuseIPDB'], icon: <FaLock /> },
+    { name: 'Tools & Platforms', items: ['Docker', 'Git', 'Postman', 'Swagger', 'Power BI', 'WorkManager', 'Ocelot'], icon: <FaTools /> }
   ];
 
   return (
@@ -533,7 +633,7 @@ function Contact() {
                   disabled={isLoading}
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                 <input
@@ -547,7 +647,7 @@ function Contact() {
                   disabled={isLoading}
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
                 <textarea
@@ -561,7 +661,7 @@ function Contact() {
                   disabled={isLoading}
                 />
               </div>
-              
+
               {output.length > 0 && (
                 <div className="p-3 bg-blue-50 rounded-md border border-blue-200">
                   {output.map((line, i) => (
@@ -569,7 +669,7 @@ function Contact() {
                   ))}
                 </div>
               )}
-              
+
               <button
                 type="submit"
                 disabled={isLoading}
