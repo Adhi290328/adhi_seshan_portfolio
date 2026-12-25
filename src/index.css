@@ -76,7 +76,7 @@ dt { font-weight: bold }
   .brand { font-size: 1.3rem }
   dl div { display: block }
   .sleeve { height: 8rem }
-  .record { width: 20rem; margin-top: 1rem }
+  .record { width: 20rem }
   .contacts { font-size: .95rem }
 }
 @media(max-width: 380px) {
